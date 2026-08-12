@@ -1,10 +1,10 @@
 <?php
 // db.php - Conexión PDO segura
 // EDITA las credenciales en variables de entorno o aquí según prefieras
-$DB_HOST = getenv('DB_HOST') ?: 'localhost';
+$DB_HOST = getenv('DB_HOST') ?: '127.0.0.1';
 $DB_NAME = getenv('DB_NAME') ?: 'caribe_travel';
-$DB_USER = getenv('DB_USER') ?: 'db_user';
-$DB_PASS = getenv('DB_PASS') ?: 'db_pass';
+$DB_USER = getenv('DB_USER') ?: 'root';
+$DB_PASS = getenv('DB_PASS') ?: '';
 $DSN = "mysql:host=$DB_HOST;dbname=$DB_NAME;charset=utf8mb4";
 
 $options = [
