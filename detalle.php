@@ -56,7 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_inquiry'])) {
             $msg_error = 'Por favor escriba su consulta antes de enviar.';
         } else {
             $stmt = $db->prepare("INSERT INTO messages (user_id, destination_id, user_name, content, created_at) VALUES (?, ?, ?, ?, NOW())");
-            if ($stmt->execute([$_SESSION['user_id'], $id, $_SESSION['user_name'], $inquiry_text])) {
+            $userName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? 'Usuario';
+            if ($stmt->execute([$_SESSION['user_id'], $id, $userName, $inquiry_text])) {
                 $msg_success = '¡Su consulta ha sido enviada con éxito! El administrador le responderá pronto en la sección "Mis Consultas".';
             } else {
                 $msg_error = 'Ocurrió un error al enviar su consulta. Intente nuevamente.';
@@ -133,7 +134,7 @@ $current_currency = getActiveCurrency();
                 <?php endif; ?>
 
                 <?php if (isAdmin()): ?>
-                    <a href="admin.php" class="px-3 py-1.5 bg-caribe-success hover:bg-caribe-secondary text-white rounded-lg font-sans text-[11px] font-bold uppercase tracking-wider transition-all">
+                    <a href="admin/index.php" class="px-3 py-1.5 bg-caribe-success hover:bg-caribe-secondary text-white rounded-lg font-sans text-[11px] font-bold uppercase tracking-wider transition-all">
                         Panel Administrador
                     </a>
                 <?php endif; ?>

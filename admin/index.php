@@ -18,6 +18,10 @@ try {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Admin - Dashboard</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -25,8 +29,8 @@ try {
     <a class="navbar-brand" href="#">Caribe Travel - Admin</a>
     <div class="collapse navbar-collapse">
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="/">Ver sitio</a></li>
-        <li class="nav-item"><a class="nav-link" href="logout.php">Salir</a></li>
+        <li class="nav-item"><a class="nav-link" href="../index.php">Ver sitio</a></li>
+        <li class="nav-item"><a class="nav-link" href="../logout.php">Salir</a></li>
       </ul>
     </div>
   </div>
@@ -47,8 +51,8 @@ try {
     <div class="col-md-4">
       <div class="card mb-3">
         <div class="card-body">
-          <h5 class="card-title">Contenido</h5>
-          <p class="card-text">Crear / editar contenido del sitio</p>
+          <h5 class="card-title">Catálogo de viajes</h5>
+          <p class="card-text">Crear y editar destinos del sitio</p>
           <a href="content.php" class="btn btn-sm btn-primary">Gestionar contenido</a>
         </div>
       </div>
@@ -56,9 +60,9 @@ try {
     <div class="col-md-4">
       <div class="card mb-3">
         <div class="card-body">
-          <h5 class="card-title">Bases de datos</h5>
-          <p class="card-text">Herramientas avanzadas (Peligro)</p>
-          <a href="db_tools.php" class="btn btn-sm btn-warning">Herramientas BD</a>
+          <h5 class="card-title">Consultas y recomendaciones</h5>
+          <p class="card-text">Responder preguntas de los viajeros</p>
+          <a href="messages.php" class="btn btn-sm btn-primary">Ver consultas</a>
         </div>
       </div>
     </div>

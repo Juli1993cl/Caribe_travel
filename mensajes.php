@@ -80,7 +80,7 @@ $messages = $stmt->fetchAll();
                 </a>
 
                 <?php if (isAdmin()): ?>
-                    <a href="admin.php" class="px-3 py-1.5 bg-caribe-success hover:bg-caribe-secondary text-white rounded-lg font-sans text-[11px] font-bold uppercase tracking-wider transition-all">
+                    <a href="admin/index.php" class="px-3 py-1.5 bg-caribe-success hover:bg-caribe-secondary text-white rounded-lg font-sans text-[11px] font-bold uppercase tracking-wider transition-all">
                         Panel Administrador
                     </a>
                 <?php endif; ?>

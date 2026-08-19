@@ -9,7 +9,6 @@ Archivos añadidos:
 - admin/index.php -> Dashboard
 - admin/users.php -> Listar / eliminar usuarios
 - admin/content.php -> CRUD ejemplo para posts
-- admin/db_tools.php -> Herramientas para crear/eliminar bases de datos (Peligro)
 - sql/init.sql -> SQL de inicialización (usuarios y posts ejemplo)
 
 Instrucciones rápidas:
@@ -23,7 +22,7 @@ Instrucciones rápidas:
 Seguridad:
 - Forzar HTTPS
 - No usar credenciales root en la app
-- Proteger admin/db_tools.php o deshabilitarlo si no lo necesitas
+- No exponer herramientas de administración de la base de datos en producción
 - Usar permisos mínimos para el usuario de la base de datos
 
 Si quieres, adapto las rutas y estilos a la estructura actual del proyecto, o hago un PR directo contra la rama principal si me concedes permisos.

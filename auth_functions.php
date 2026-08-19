@@ -12,7 +12,9 @@ function is_admin() {
 
 function require_login() {
     if (!is_logged_in()) {
-        header('Location: /login.php');
+        $currentDirectory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
+        $loginPath = basename($currentDirectory) === 'admin' ? '../login.php' : 'login.php';
+        header('Location: ' . $loginPath);
         exit;
     }
 }

@@ -130,7 +130,7 @@ function formatCurrency($amountInUSD, $targetCurrency = null) {
  * Helper para verificar si un usuario es administrador
  */
 function isAdmin() {
-    return isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'admin';
+    return ($_SESSION['role'] ?? $_SESSION['user_role'] ?? null) === 'admin';
 }
 
 /**

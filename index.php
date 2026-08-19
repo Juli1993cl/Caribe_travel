@@ -119,7 +119,7 @@ $current_currency = getActiveCurrency();
                 <?php endif; ?>
 
                 <?php if (isAdmin()): ?>
-                    <a href="admin.php" class="px-3 py-1.5 bg-caribe-success hover:bg-caribe-secondary text-white rounded-lg font-sans text-[11px] font-bold uppercase tracking-wider transition-all">
+                    <a href="admin/index.php" class="px-3 py-1.5 bg-caribe-success hover:bg-caribe-secondary text-white rounded-lg font-sans text-[11px] font-bold uppercase tracking-wider transition-all">
                         Panel Administrador
                     </a>
                 <?php endif; ?>
@@ -154,7 +154,7 @@ $current_currency = getActiveCurrency();
                     <?php if (isLoggedIn()): ?>
                         <div class="text-right hidden md:block">
                             <p class="font-sans text-[10px] text-caribe-primary/50 uppercase tracking-wider font-bold">Sesión activa</p>
-                            <p class="font-sans text-xs font-bold text-caribe-success"><?php echo htmlspecialchars($_SESSION['user_name']); ?></p>
+                            <p class="font-sans text-xs font-bold text-caribe-success"><?php echo htmlspecialchars($_SESSION['user_name'] ?? $_SESSION['username'] ?? 'Usuario'); ?></p>
                         </div>
                         <a 
                             href="logout.php" 
