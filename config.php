@@ -15,8 +15,60 @@ define('DB_NAME', 'caribe_travel');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 
-// Tasa de cambio estática: 1 USD = 4,000 COP
+// Tasa de cambio por defecto: 1 USD = 4,000 COP
 define('EXCHANGE_RATE', 4000);
+
+/**
+ * Obtener el tipo de cambio actual de la configuración
+ */
+function getExchangeRate() {
+    $rate = (float) EXCHANGE_RATE;
+
+    try {
+        $pdo = getDBConnection();
+        $pdo->exec("CREATE TABLE IF NOT EXISTS site_settings (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            setting_key VARCHAR(100) NOT NULL UNIQUE,
+            value VARCHAR(255) NOT NULL,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+        $stmt = $pdo->prepare('SELECT value FROM site_settings WHERE setting_key = ? LIMIT 1');
+        $stmt->execute(['exchange_rate']);
+        $stored = $stmt->fetchColumn();
+
+        if ($stored !== false && $stored !== null && is_numeric($stored)) {
+            $rate = (float) $stored;
+        }
+    } catch (Exception $e) {
+        // Si la base de datos no está disponible, usamos el valor por defecto.
+    }
+
+    return $rate > 0 ? $rate : (float) EXCHANGE_RATE;
+}
+
+/**
+ * Guardar el tipo de cambio actual
+ */
+function setExchangeRate($value) {
+    $rate = (float) $value;
+    if ($rate <= 0) {
+        throw new InvalidArgumentException('El tipo de cambio debe ser mayor que cero.');
+    }
+
+    $pdo = getDBConnection();
+    $pdo->exec("CREATE TABLE IF NOT EXISTS site_settings (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        setting_key VARCHAR(100) NOT NULL UNIQUE,
+        value VARCHAR(255) NOT NULL,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+    $stmt = $pdo->prepare('INSERT INTO site_settings (setting_key, value) VALUES (:key, :value) ON DUPLICATE KEY UPDATE value = VALUES(value), updated_at = CURRENT_TIMESTAMP');
+    $stmt->execute(['key' => 'exchange_rate', 'value' => number_format($rate, 2, '.', '')]);
+
+    return $rate;
+}
 
 /**
  * Obtener la conexión a la base de datos usando PDO
@@ -104,7 +156,7 @@ function convertAmount($amountInUSD, $targetCurrency = null) {
         $targetCurrency = getActiveCurrency();
     }
     if ($targetCurrency === 'COP') {
-        return $amountInUSD * EXCHANGE_RATE;
+        return $amountInUSD * getExchangeRate();
     }
     return $amountInUSD;
 }

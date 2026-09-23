@@ -31,6 +31,16 @@ CREATE TABLE IF NOT EXISTS `destinations` (
   `averageActivityCostPerDay` INT NOT NULL  -- stored in USD
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS `site_settings` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `setting_key` VARCHAR(100) NOT NULL UNIQUE,
+  `value` VARCHAR(255) NOT NULL,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `site_settings` (`setting_key`, `value`) VALUES ('exchange_rate', '4000')
+ON DUPLICATE KEY UPDATE `value` = VALUES(`value`);
+
 -- --------------------------------------------------------
 -- Table structure for table `lodging_options`
 -- --------------------------------------------------------

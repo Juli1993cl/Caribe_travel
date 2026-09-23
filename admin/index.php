@@ -66,6 +66,15 @@ try {
         </div>
       </div>
     </div>
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Tipo de cambio</h5>
+          <p class="card-text">Configura cuánto vale 1 USD en COP para el sitio.</p>
+          <a href="settings.php" class="btn btn-sm btn-primary">Configurar dólar</a>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 </body>

@@ -439,7 +439,7 @@ $current_currency = getActiveCurrency();
         const averageFoodCostPerDay = <?php echo (int)$destination['averageFoodCostPerDay']; ?>;
         const averageActivityCostPerDay = <?php echo (int)$destination['averageActivityCostPerDay']; ?>;
         const activeCurrency = "<?php echo $current_currency; ?>";
-        const exchangeRate = <?php echo EXCHANGE_RATE; ?>;
+        const exchangeRate = <?php echo getExchangeRate(); ?>;
 
         function updateNights(val) {
             document.getElementById('nights-display').innerText = val;
